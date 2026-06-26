@@ -1,0 +1,359 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    background-color: transparent;
+    background-image:
+        linear-gradient(90deg, #33333315 1px, transparent 1px),
+        linear-gradient(#33333315 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -5;
+    animation: moveGrid 75s linear infinite;
+}
+
+@keyframes moveGrid {
+    from {
+        background-position: 0 0, 0 0;
+    }
+
+    to {
+        background-position: 0 0, 300px -300px;
+    }
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to top, rgb(145, 145, 145), rgb(206, 206, 206));
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #333333f6;
+    padding: 15px 30px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-logo img {
+    height: 50px;
+    width: 50px;
+}
+
+.navbar-logo a {
+    color: #ffcc00;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+#navbar-hitung-btn {
+    background-color: #ffcc00;
+    color: #333;
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-weight: 650;
+}
+
+#navbar-hitung-btn:hover {
+    color: white;
+}
+
+.navbar-links li {
+    padding: 5px 0;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar-links a:hover {
+    color: #ffcc00;
+    border-bottom: 2px solid #ffcc00;
+}
+
+/* SECTION PERHITUNGAN */
+.perhitungan {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    min-height: 100vh;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 50px;
+    gap: 35px;
+    color: #333;
+}
+
+.container .judul {
+    font-size: 3.5em;
+}
+
+.box-wrapper {
+    display: flex;
+    gap: 40px;
+}
+
+.box {
+    height: 300px;
+    width: 300px;
+    background-color: #252525;
+    border-radius: 50px;
+    color: #ffcc00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 30px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.box:hover {
+    transform: scale(1.05);
+    background-color: #ffcc00;
+    color: #252525;
+    cursor: pointer;
+}
+
+.box.z {
+    background-color: #ffcc00;
+    color: #252525;
+    transform: scale(1.05);
+}
+
+.dynamic-section {
+    width: 80%;
+    background: transparent;
+    backdrop-filter: blur(2px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.5s ease;
+}
+
+.subjudul {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+    margin-top: 50px;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INPUT */
+.input-section,
+.input-table {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+.input-section label {
+    display: block;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+
+.input-section input {
+    padding: 10px;
+    width: 200px;
+    border-radius: 10px;
+    border: 2px solid #ffcc00;
+    text-align: center;
+}
+
+.input-section button {
+    margin-top: 15px;
+}
+
+.input-section button,
+#generateTableBtn,
+#generateAHPBtn,
+#hitungAHPBtn,
+#finishBtn {
+    padding: 10px 20px;
+    background: #ffcc00;
+    border: none;
+    color: #252525;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.input-section button:hover,
+#generateTableBtn:hover,
+#finishBtn:hover {
+    transform: scale(1.05);
+}
+
+.input-table {
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+.input-table th,
+.input-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.input-table input,
+.input-table select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.container-perhitungan-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.container-perhitungan {
+    width: auto;
+}
+
+.perhitungan-vi {
+    margin: 10px 0 20px 20px;
+    color: #333;
+    font-size: 1.1em;
+    line-height: 1.6;
+    list-style-type: none;
+    text-align: start;
+}
+
+.perhitungan-vi li strong {
+    color: #ffcc00;
+}
+
+/* FOOTER */
+footer {
+    background: #333;
+    color: #fff;
+    padding: 40px 20px 20px;
+    font-size: 14px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.footer-about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.footer-about h1 {
+    color: #ffcc00;
+    margin-bottom: 10px;
+}
+
+.footer-about img {
+    width: 100px;
+    height: 100px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    color: #ffcc00;
+    margin-bottom: 10px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin: 6px 0;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #ccc;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #ffcc00;
+}
+
+.footer-contact p {
+    margin: 5px 0;
+    color: #ccc;
+}
+
+.footer-bottom {
+    border-top: 1px solid #666;
+    margin-top: 30px;
+    text-align: center;
+    padding-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+}
